@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo Saúde | Ferramentas de Bem-Estar e Saúde</title>
+    
+    <style>
+        :root {
+            --primary-color: #27ae60;
+            --secondary-color: #2ecc71;
+            --accent-color: #3498db;
+            --bg-color: #f0f4f7;
+            --text-color: #2c3e50;
+            --card-bg: rgba(255, 255, 255, 0.95); /* Cards levemente transparentes */
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-color);
+            margin: 0;
+            line-height: 1.6;
+            
+            /* IMAGEM DE FUNDO DO SITE (Marca d'água leve) */
+            background-color: var(--bg-color);
+            background-image: linear-gradient(rgba(240, 244, 247, 0.8), rgba(240, 244, 247, 0.8)), 
+                              url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000&auto=format&fit=crop'); 
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Header com Gradiente e Imagem de Textura */
+        header {
+            /* Sobreposição de Gradiente -> Imagem de Textura -> Cor de Fundo */
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.9), rgba(46, 204, 113, 0.8)), 
+                        url('https://www.transparenttextures.com/patterns/pinstriped-suit.png'),
+                        var(--primary-color);
+            padding: 4rem 1rem 5rem; /* Aumentei o padding inferior para o container subir */
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-size: 2.5rem; 
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        header p { margin: 10px 0 0; opacity: 0.95; font-weight: 300; text-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+
+        .container {
+            max-width: 1100px;
+            margin: -50px auto 50px; /* Sobe mais os cards para cima do header */
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+            position: relative; /* Garante que fique acima do fundo */
+            z-index: 10;
+        }
+
+        @media (max-width: 900px) {
+            .container { 
+                grid-template-columns: 1fr; 
+                margin-top: 20px;
+            }
+        }
+
+        /* Cards Estilizados e Semi-Transparentes */
+        .tool-box {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.07);
+            border: 1px solid rgba(255,255,255,0.3); /* Borda sutil para efeito glassmorphism */
+            backdrop-filter: blur(5px); /* Desfoca levemente o fundo atrás do card */
+        }
+
+        h2 { 
+            color: var(--primary-color); 
+            margin-top: 0; 
+            font-size: 1.6rem;
+            font-weight: 700;
+            border-bottom: 2px solid #f1f3f5;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+
+        h3 { color: #34495e; margin-top: 30px; border-left: 4px solid var(--primary-color); padding-left: 12px; font-weight: 700;}
+
+        .input-group { margin-bottom: 22px; }
+        label { 
+            display: block; 
+            margin-bottom: 9px; 
+            font-weight: 700; 
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #95a5a6;
+            letter-spacing: 0.5px;
+        }
+        
+        input, select { 
+            width: 100%; 
+            padding: 16px; 
+            border: 2px solid #f1f3f5; 
+            border-radius: 14px; 
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: rgba(248, 249, 250, 0.8);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            background-color: white;
+            box-shadow: 0 0 0 5px rgba(46, 204, 113, 0.15);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 20px rgba(39, 174, 96, 0.35);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.45);
+        }
+
+        button:active { transform: translateY(-1px); }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: rgba(240, 255, 244, 0.9);
+            border-radius: 18px;
+            display: none;
+            border-left: 8px solid var(--secondary-color);
+            animation: fadeIn 0.6s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* BARRA VISUAL DE IMC (Mais grossa e moderna) */
+        .imc-meter-container { margin-top: 30px; display: none; }
+        .imc-meter-bar {
+            height: 16px; width: 100%; border-radius: 8px;
+            background: linear-gradient(to right, #3498db, #2ecc71, #f1c40f, #e67e22, #e74c3c);
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .imc-pointer {
+            width: 18px; height: 18px; background: #2c3e50; 
+            position: absolute; top: -1px; border: 3px solid white;
+            border-radius: 50%; box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+            transition: left 1s cubic-bezier(0.19, 1, 0.22, 1); /* Animação mais suave */
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .activity-card {
+            background: rgba(248, 249, 250, 0.7);
+            border: 1px solid #edf2f7;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        .activity-card:hover {
+            background: white;
+            border-color: var(--secondary-color);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transform: translateY(-5px);
+        }
+        .activity-card strong { color: var(--primary-color); display: block; margin-bottom: 8px; font-size: 1.1rem; }
+        .activity-card span { font-weight: 700; font-size: 1.2rem; color: var(--text-color); }
+
+        .seo-content { font-size: 1rem; color: #5f6c7b; margin-top: 25px; }
+        .seo-content p { margin-bottom: 15px; }
+        
+        aside .sticky-card {
+            background: var(--card-bg); 
+            padding: 30px; 
+            border-radius: 24px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.07); 
+            position: sticky; 
+            top: 30px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        footer { 
+            text-align: center; 
+            padding: 70px 20px; 
+            color: #95a5a6; 
+            font-size: 0.9rem; 
+            background: white; 
+            border-top: 1px solid #eee; 
+            margin-top: 60px;
+            background-image: url('https://www.transparenttextures.com/patterns/diagonal-striped-brick.png'); /* Textura sutil no footer */
+        }
+        footer p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Cálculo Saúde</h1>
+    <p>Sua central inteligente para métricas de saúde e bem-estar.</p>
+</header>
+
+<div class="container">
+    <main>
+        <article class="tool-box">
+            <h2>1. IMC e Peso Ideal</h2>
+            <div class="input-group">
+                <label>Seu Peso Atual (kg):</label>
+                <input type="text" id="pesoImc" placeholder="Ex: 75,5">
+            </div>
+            <div class="input-group">
+                <label>Sua Altura (m):</label>
+                <input type="text" id="alturaImc" placeholder="Ex: 1,75">
+            </div>
+            <button onclick="calcularIMC()">Verificar Meu Índice</button>
+            
+            <div id="resImc" class="result"></div>
+            
+            <div class="imc-meter-container" id="imcMeter">
+                <div class="imc-meter-bar">
+                    <div class="imc-pointer" id="imcPointer" style="left: 0%;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #7f8c8d; margin-top: 10px; font-weight: 600;">
+                    <span>Abaixo</span><span>Normal</span><span>Sobrepeso</span><span>Obesidade</span>
+                </div>
+            </div>
+
+            <section class="seo-content">
+                <h3>O que o IMC realmente diz?</h3>
+                <p>O Índice de Massa Corporal (IMC) é a métrica universal da Organização Mundial da Saúde (OMS) para classificar faixas de peso. É uma ferramenta diagnóstica rápida, mas lembre-se: ela não diferencia músculos de gordura. Use-a como um ponto de partida para sua jornada de saúde.</p>
+            </section>
+        </article>
+
+        <article class="tool-box">
+            <h2>2. Gasto Calórico Total (GET)</h2>
+            <div class="input-group">
+                <label>Idade Atual:</label>
+                <input type="number" id="idadeTmb" placeholder="Ex: 30">
+            </div>
+            <div class="input-group">
+                <label>Sexo Biológico:</label>
+                <select id="sexoTmb"><option value="m">Masculino</option><option value="f">Feminino</option></select>
+            </div>
+            <div class="input-group">
+                <label>Peso para Cálculo (kg):</label>
+                <input type="text" id="pesoTmb" placeholder="Ex: 70,0">
+            </div>
+            <div class="input-group">
+                <label>Altura para Cálculo (m ou cm):</label>
+                <input type="text" id="alturaTmb" placeholder="Ex: 1,75">
+            </div>
+            <div class="input-group">
+                <label>Seu Nível de Atividade Diária:</label>
+                <select id="atividadeTmb">
+                    <option value="1.2">Sedentário (Escritório, pouco estudo)</option>
+                    <option value="1.375">Levemente Ativo (Exercício 1-3 dias/sem)</option>
+                    <option value="1.55">Moderadamente Ativo (Exercício 3-5 dias/sem)</option>
+                    <option value="1.725">Altamente Ativo (Exercício pesado 6-7 dias/sem)</option>
+                </select>
+            </div>
+            <button onclick="calcularTMB()">Calcular Meu Gasto</button>
+            <div id="resTmb" class="result"></div>
+
+            <section class="seo-content">
+                <h3>Como usar o Gasto Calórico?</h3>
+                <p>A Taxa Metabólica Basal (TMB) é o mínimo que seu corpo gasta para existir. O **Gasto Energético Total (GET)** soma isso às suas atividades. Esta métrica é fundamental: para perder peso, você precisa criar um déficit calórico consumindo menos que o GET.</p>
+            </section>
+        </article>
+
+        <article class="tool-box" id="secAtividades" style="display: none;">
+            <h2>3. Sugestões de Queima Calórica</h2>
+            <p style="font-size: 0.95rem; color: #666; margin-bottom: 5px;">Estimativa personalizada de queima para <strong>30 minutos</strong> de atividade intensa:</p>
+            <div class="activity-grid" id="gridAtividades"></div>
+        </article>
+    </main>
+
+    <aside>
+        <div class="sticky-card">
+            <h3 style="margin-top: 0; color: var(--primary-color);">Guia Rápido de Cores</h3>
+            <p style="font-size: 0.9rem; color: #666; line-height: 1.7;">
+                <strong style="color: #3498db;">Azul:</strong> Atenção, peso abaixo do ideal.<br><br>
+                <strong style="color: #2ecc71;">Verde:</strong> Excelente! Peso saudável.<br><br>
+                <strong style="color: #f1c40f;">Amarelo:</strong> Sobrepeso, hora de focar na dieta.<br><br>
+                <strong style="color: #e74c3c;">Vermelho:</strong> Alerta de Obesidade. Consulte um especialista.
+            </p>
+        </div>
+    </aside>
+</div>
+
+<footer>
+    <p>&copy; 2026 Cálculo Saúde - Transformando dados em bem-estar e vitalidade.</p>
+    <p style="font-size: 0.75rem; opacity: 0.7;">As informações aqui geradas são estimativas e não substituem o aconselhamento médico profissional.</p>
+</footer>
+
+<script>
+    function calcularIMC() {
+        let p = document.getElementById('pesoImc').value.replace(',', '.');
+        let a = document.getElementById('alturaImc').value.replace(',', '.');
+        let peso = parseFloat(p);
+        let altura = parseFloat(a);
+        if(peso > 0 && altura > 0) {
+            let altFinal = altura > 3 ? altura / 100 : altura;
+            let imc = (peso / (altFinal * altFinal)).toFixed(1);
+            
+            const res = document.getElementById('resImc');
+            res.style.display = "block";
+            res.innerHTML = `<strong>Seu IMC calculado é ${imc}</strong>`;
+            
+            document.getElementById('imcMeter').style.display = "block";
+            let percent = 0;
+            if (imc < 18.5) percent = (imc / 18.5) * 20; 
+            else if (imc < 25) percent = 25 + ((imc - 18.5) / 6.5) * 25;
+            else if (imc < 30) percent = 50 + ((imc - 25) / 5) * 25;
+            else percent = 75 + ((imc - 30) / 10) * 25;
+            
+            document.getElementById('imcPointer').style.left = Math.min(percent, 98) + "%";
+        } else { alert("Por favor, insira valores válidos para peso e altura."); }
+    }
+
+    function calcularTMB() {
+        let id = parseInt(document.getElementById('idadeTmb').value);
+        let sex = document.getElementById('sexoTmb').value;
+        let peso = parseFloat(document.getElementById('pesoTmb').value.replace(',', '.'));
+        let altura = parseFloat(document.getElementById('alturaTmb').value.replace(',', '.'));
+        let fator = parseFloat(document.getElementById('atividadeTmb').value);
+        
+        if(id > 0 && peso > 0 && altura > 0) {
+            let altCm = altura <= 3 ? altura * 100 : altura;
+            
+            // Harris-Benedict Revisada (Fórmula padrão de mercado)
+            let tmb = (sex === 'm') 
+                ? 66.47 + (13.75 * peso) + (5.003 * altCm) - (6.755 * id)
+                : 655.1 + (9.563 * peso) + (1.850 * altCm) - (4.676 * id);
+            
+            const res = document.getElementById('resTmb');
+            res.style.display = "block";
+            res.innerHTML = `<strong>Seu Gasto Energético Total (GET) é: ${ (tmb * fator).toFixed(0) } kcal/dia</strong>`;
+
+            // Gerar Exercícios dinâmicos baseados no peso
+            document.getElementById('secAtividades').style.display = "block";
+            const exers = [
+                {n:"Caminhada Rápida", m:4.3}, 
+                {n:"Corrida Moderada", m:9.8}, 
+                {n:"Ciclismo Ativo", m:8.0}, 
+                {n:"Pular Corda", m:12.0},
+                {n:"Natação", m:7.0}
+            ];
+            const grid = document.getElementById('gridAtividades');
+            grid.innerHTML = "";
+            exers.forEach(ex => {
+                let cal = (ex.m * peso * 0.5).toFixed(0);
+                grid.innerHTML += `<div class="activity-card"><strong>${ex.n}</strong><span>${cal} kcal</span></div>`;
+            });
+        } else { alert("Certifique-se de preencher todos os campos da TMB corretamente."); }
+    }
+</script>
+
+</body>
+</html>
